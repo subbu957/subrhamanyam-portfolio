@@ -38,6 +38,13 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen w-full max-w-full overflow-x-hidden selection:bg-red-600 selection:text-white">
+      {/* Fixed Ambient Red Light Orbs so Glass Surfaces Refract Visible Depth */}
+      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
+        <div className="absolute -top-32 left-1/4 h-[460px] w-[460px] rounded-full bg-red-600/20 blur-[120px]" />
+        <div className="absolute top-[38%] -right-32 h-[420px] w-[420px] rounded-full bg-red-800/25 blur-[130px]" />
+        <div className="absolute bottom-[-10%] -left-24 h-[440px] w-[440px] rounded-full bg-rose-600/15 blur-[130px]" />
+      </div>
+
       <Navbar onOpenResume={openResume} />
       <main className="w-full max-w-full overflow-x-hidden">
         <Hero onOpenResume={openResume} />
