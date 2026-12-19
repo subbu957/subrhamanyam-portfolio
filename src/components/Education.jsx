@@ -29,7 +29,7 @@ export default function Education() {
                 className="relative group"
               >
                 {/* Glowing timeline node */}
-                <span className="absolute -left-[29px] sm:-left-[41px] top-1 flex h-4 w-4 items-center justify-center rounded-full bg-gradient-to-br from-violet-dim to-azure ring-4 ring-[#070913] group-hover:scale-125 transition-transform duration-300 shadow-glow" />
+                <span className="absolute -left-[29px] sm:-left-[41px] top-1 flex h-4 w-4 items-center justify-center rounded-full bg-gradient-to-br from-violet-dim to-azure ring-4 ring-[#050507] group-hover:scale-125 transition-transform duration-300 shadow-glow" />
                 
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="inline-flex items-center gap-1 rounded-full border border-violet-dim/40 bg-violet-dim/20 px-2.5 py-0.5 text-xs font-bold text-violet">
@@ -84,7 +84,7 @@ export default function Education() {
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-start gap-2.5">
-                    <Sparkles size={16} className="mt-0.5 shrink-0 text-cyan-400" />
+                    <Sparkles size={16} className="mt-0.5 shrink-0 text-red-400" />
                     <div>
                       <p className="text-sm font-bold text-white group-hover:text-azure transition-colors">
                         {cert.name}

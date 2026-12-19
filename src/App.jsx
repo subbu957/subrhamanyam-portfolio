@@ -37,7 +37,7 @@ export default function App() {
   }
 
   return (
-    <div className="relative min-h-screen w-full max-w-full overflow-x-hidden selection:bg-indigo-600 selection:text-white">
+    <div className="relative min-h-screen w-full max-w-full overflow-x-hidden selection:bg-red-600 selection:text-white">
       <Navbar onOpenResume={openResume} />
       <main className="w-full max-w-full overflow-x-hidden">
         <Hero onOpenResume={openResume} />

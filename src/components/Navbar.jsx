@@ -133,7 +133,7 @@ export default function Navbar({ onOpenResume }) {
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.25, ease: 'easeInOut' }}
-              className="overflow-hidden border-b border-white/[0.12] bg-[#080B18]/95 backdrop-blur-2xl md:hidden shadow-2xl"
+              className="overflow-hidden border-b border-white/[0.12] bg-[#080506]/95 backdrop-blur-2xl md:hidden shadow-2xl"
             >
               <ul className="flex flex-col gap-1 px-5 py-5">
                 {nav.map((item) => {

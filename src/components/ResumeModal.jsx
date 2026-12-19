@@ -40,7 +40,7 @@ export default function ResumeModal({ isOpen, onClose }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-[#070913]/85 backdrop-blur-xl transition-opacity"
+            className="fixed inset-0 bg-[#050507]/85 backdrop-blur-xl transition-opacity"
           />
 
           {/* Modal Container */}
@@ -49,7 +49,7 @@ export default function ResumeModal({ isOpen, onClose }) {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.94, y: 20 }}
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="relative z-10 w-full max-w-4xl max-h-[92vh] flex flex-col rounded-3xl border border-white/20 bg-[#0C1022] shadow-2xl overflow-hidden backdrop-blur-2xl"
+            className="relative z-10 w-full max-w-4xl max-h-[92vh] flex flex-col rounded-3xl border border-white/20 bg-[#0D0809] shadow-2xl overflow-hidden backdrop-blur-2xl"
           >
             {/* Top Toolbar */}
             <div className="flex items-center justify-between border-b border-white/[0.12] bg-white/[0.03] px-5 py-3.5 sm:px-6">
@@ -103,7 +103,7 @@ export default function ResumeModal({ isOpen, onClose }) {
             </div>
 
             {/* Resume Document Viewer */}
-            <div className="flex-1 overflow-y-auto p-4 sm:p-8 bg-white text-slate-900 selection:bg-indigo-600 selection:text-white">
+            <div className="flex-1 overflow-y-auto p-4 sm:p-8 bg-white text-slate-900 selection:bg-red-600 selection:text-white">
               <div className="max-w-3xl mx-auto font-serif text-[13.5px] leading-relaxed">
                 {/* Resume Header */}
                 <div className="text-center border-b border-slate-300 pb-4 mb-4">
@@ -129,7 +129,7 @@ export default function ResumeModal({ isOpen, onClose }) {
                     </span>
                   </div>
 
-                  <div className="mt-2 flex flex-wrap justify-center items-center gap-3 text-xs font-sans font-semibold text-blue-700">
+                  <div className="mt-2 flex flex-wrap justify-center items-center gap-3 text-xs font-sans font-semibold text-red-700">
                     <a href={profile.linkedin} target="_blank" rel="noreferrer" className="hover:underline">
                       LinkedIn
                     </a>

@@ -287,7 +287,7 @@ export default function Contact({ onOpenResume }) {
                 </p>
               )}
               {sentNotice === 'copied' && (
-                <p className="text-center text-xs text-cyan-300 font-bold animate-pulse">
+                <p className="text-center text-xs text-red-300 font-bold animate-pulse">
                   ✓ Message draft copied to clipboard! You can paste it into any messaging app.
                 </p>
               )}

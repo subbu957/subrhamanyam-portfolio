@@ -141,7 +141,7 @@ export default function Skills() {
                       key={skill}
                       className="glass-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs sm:text-sm font-semibold text-slate-100 border-white/15 transition-all duration-200 hover:border-violet/60 hover:bg-violet-dim/20 hover:text-white hover:scale-105"
                     >
-                      <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-red-500" />
                       {skill}
                     </span>
                   ))}
