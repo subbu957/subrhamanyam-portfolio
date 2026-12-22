@@ -72,7 +72,7 @@ export default function Hero({ onOpenResume }) {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -16 }}
                   transition={{ duration: 0.35, ease: 'easeOut' }}
-                  className="absolute left-0 font-body font-bold text-transparent bg-clip-text bg-gradient-to-r from-violet via-azure to-red-300 whitespace-nowrap"
+                  className="absolute left-0 font-body font-bold text-transparent bg-clip-text bg-gradient-to-r from-violet via-azure to-cyan-300 whitespace-nowrap"
                 >
                   {profile.roles[roleIndex]}
                 </motion.span>
@@ -159,7 +159,7 @@ export default function Hero({ onOpenResume }) {
           className="relative mx-auto w-full max-w-[310px] sm:max-w-sm lg:max-w-md mt-6 lg:mt-0"
         >
           {/* Ambient Glowing Halo */}
-          <div className="absolute -inset-4 rounded-[2.8rem] bg-gradient-to-br from-violet-dim/45 via-azure-dim/35 to-red-600/20 blur-3xl opacity-70 animate-pulse-glow" />
+          <div className="absolute -inset-4 rounded-[2.8rem] bg-gradient-to-br from-violet-dim/40 via-azure-dim/30 to-cyan-500/20 blur-3xl opacity-70 animate-pulse-glow" />
           
           {/* Glass frame */}
           <div className="glass-panel relative aspect-square w-full rounded-[2.4rem] sm:rounded-[2.8rem] p-3 sm:p-3.5 shadow-2xl transition-all duration-500 hover:border-violet/50">
@@ -169,7 +169,7 @@ export default function Hero({ onOpenResume }) {
                 alt={profile.name}
                 className="h-full w-full object-cover grayscale-[3%] contrast-[1.05] transition-transform duration-700 hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#050507]/90 via-transparent to-violet-dim/15" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#070913]/90 via-transparent to-violet-dim/15" />
             </div>
           </div>
 

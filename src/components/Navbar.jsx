@@ -54,15 +54,15 @@ export default function Navbar({ onOpenResume }) {
       <header
         className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${
           scrolled
-            ? 'glass-nav py-3'
-            : 'bg-black/20 backdrop-blur-md border-b border-white/[0.06] py-4 sm:py-5'
+            ? 'bg-base/80 backdrop-blur-2xl border-b border-white/[0.1] shadow-2xl py-3'
+            : 'bg-transparent py-4 sm:py-5'
         }`}
       >
         <nav className="mx-auto flex max-w-6xl items-center justify-between px-4 sm:px-6">
           {/* Logo with interactive hover glow */}
           <a href="#home" className="flex items-center gap-3 focus-ring group" aria-label="Home">
             <div className="relative flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-dim via-azure-dim to-azure p-[1px] shadow-glow transition-transform duration-300 group-hover:scale-105">
-              <div className="flex h-full w-full items-center justify-center rounded-[15px] bg-[#0A0507]/90 font-display text-sm font-extrabold text-white">
+              <div className="flex h-full w-full items-center justify-center rounded-[15px] bg-[#090D1A] font-display text-sm font-extrabold text-white">
                 {profile.initials}
               </div>
             </div>
@@ -133,7 +133,7 @@ export default function Navbar({ onOpenResume }) {
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.25, ease: 'easeInOut' }}
-              className="overflow-hidden border-b border-white/[0.12] bg-[#080506]/95 backdrop-blur-2xl md:hidden shadow-2xl"
+              className="overflow-hidden border-b border-white/[0.12] bg-[#080B18]/95 backdrop-blur-2xl md:hidden shadow-2xl"
             >
               <ul className="flex flex-col gap-1 px-5 py-5">
                 {nav.map((item) => {

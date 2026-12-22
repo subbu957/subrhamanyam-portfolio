@@ -86,7 +86,7 @@ export default function Projects() {
               className="glass-panel group relative flex flex-col justify-between overflow-hidden rounded-[1.8rem] sm:rounded-3xl p-1 border-white/15 transition-all duration-300 hover:border-violet/60 hover:shadow-glow-card"
             >
               {/* Top Frosted Browser mockup bar */}
-              <div className="flex items-center justify-between border-b border-white/[0.1] bg-[#0D0709]/90 backdrop-blur-xl px-4 sm:px-5 py-3 rounded-t-[1.5rem] sm:rounded-t-[1.6rem]">
+              <div className="flex items-center justify-between border-b border-white/[0.1] bg-[#0A0E1F]/90 backdrop-blur-xl px-4 sm:px-5 py-3 rounded-t-[1.5rem] sm:rounded-t-[1.6rem]">
                 <div className="flex items-center gap-1.5">
                   <span className="h-2.5 w-2.5 rounded-full bg-rose-500/90" />
                   <span className="h-2.5 w-2.5 rounded-full bg-amber-500/90" />
@@ -120,7 +120,7 @@ export default function Projects() {
                   <div className="mt-4 space-y-2 border-l-2 border-violet-dim/40 pl-3">
                     {project.highlights.map((h, idx) => (
                       <p key={idx} className="text-xs sm:text-sm text-white flex items-start gap-2 font-normal leading-relaxed">
-                        <CheckCircle2 size={14} className="text-red-400 shrink-0 mt-0.5" />
+                        <CheckCircle2 size={14} className="text-cyan-400 shrink-0 mt-0.5" />
                         <span>{h}</span>
                       </p>
                     ))}
@@ -214,7 +214,7 @@ export default function Projects() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setActivePreview(null)}
-              className="fixed inset-0 bg-[#050507]/85 backdrop-blur-xl"
+              className="fixed inset-0 bg-[#070913]/85 backdrop-blur-xl"
             />
 
             <motion.div
@@ -222,7 +222,7 @@ export default function Projects() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.94, y: 20 }}
               transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-              className="relative z-10 w-full max-w-5xl h-[88vh] flex flex-col rounded-3xl border border-white/20 bg-[#0D0809] shadow-2xl overflow-hidden backdrop-blur-2xl"
+              className="relative z-10 w-full max-w-5xl h-[88vh] flex flex-col rounded-3xl border border-white/20 bg-[#0C1022] shadow-2xl overflow-hidden backdrop-blur-2xl"
             >
               {/* Modal Header */}
               <div className="flex items-center justify-between border-b border-white/[0.12] bg-white/[0.03] px-4 sm:px-6 py-3.5">
@@ -261,9 +261,9 @@ export default function Projects() {
               </div>
 
               {/* Iframe Sandbox Container */}
-              <div className="relative flex-1 w-full bg-[#050507] overflow-hidden">
+              <div className="relative flex-1 w-full bg-[#070913] overflow-hidden">
                 {iframeLoading && (
-                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#050507]/90 z-20">
+                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#070913]/90 z-20">
                     <Loader2 size={32} className="text-azure animate-spin" />
                     <p className="text-xs text-slate-300 font-mono">Loading application sandbox...</p>
                   </div>
