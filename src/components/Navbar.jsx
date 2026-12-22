@@ -1,101 +1,76 @@
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Menu, X, FileText } from 'lucide-react'
+import { Menu, X } from 'lucide-react'
 import { nav, profile } from '../data/portfolioData'
 
 export default function Navbar({ onOpenResume }) {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const [activeSection, setActiveSection] = useState('home')
-  const [scrollProgress, setScrollProgress] = useState(0)
+  const [activeSection, setActiveSection] = useState('')
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 20)
-
-      // Calculate scroll progress percentage
-      const totalHeight = document.documentElement.scrollHeight - window.innerHeight
-      if (totalHeight > 0) {
-        setScrollProgress((window.scrollY / totalHeight) * 100)
-      }
-
-      // Section spy
-      const sections = nav.map((n) => n.href.substring(1))
-      for (const section of [...sections].reverse()) {
-        const el = document.getElementById(section)
-        if (el) {
-          const rect = el.getBoundingClientRect()
-          if (rect.top <= 240) {
-            setActiveSection(section)
-            break
-          }
+      setScrolled(window.scrollY > 24)
+      const sections = nav.map((n) => n.href.slice(1))
+      for (const id of [...sections].reverse()) {
+        const el = document.getElementById(id)
+        if (el && el.getBoundingClientRect().top <= 200) {
+          setActiveSection(id)
+          break
         }
       }
     }
-
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : ''
+    return () => {
+      document.body.style.overflow = ''
+    }
   }, [open])
 
   return (
-    <>
-      {/* Scroll Progress Bar */}
-      <div className="fixed top-0 left-0 right-0 z-50 h-[3px] bg-transparent pointer-events-none">
-        <div
-          className="h-full bg-gradient-to-r from-violet via-azure to-emerald transition-all duration-150 ease-out"
-          style={{ width: `${scrollProgress}%` }}
-        />
-      </div>
-
-      <header
-        className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${
-          scrolled
-            ? 'glass-nav py-3'
-            : 'bg-black/20 backdrop-blur-md border-b border-white/[0.06] py-4 sm:py-5'
-        }`}
+    <header
+      className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${
+        scrolled
+          ? 'bg-navy/95 backdrop-blur-md border-b border-cream/10 py-3.5'
+          : 'bg-navy/75 backdrop-blur-sm border-b border-cream/[0.06] py-5'
+      }`}
+    >
+      <nav
+        aria-label="Primary Navigation"
+        className="mx-auto flex max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-12"
       >
-        <nav className="mx-auto flex max-w-6xl items-center justify-between px-4 sm:px-6">
-          {/* Logo with interactive hover glow */}
-          <a href="#home" className="flex items-center gap-3 focus-ring group" aria-label="Home">
-            <div className="relative flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-dim via-azure-dim to-azure p-[1px] shadow-glow transition-transform duration-300 group-hover:scale-105">
-              <div className="flex h-full w-full items-center justify-center rounded-[15px] bg-[#0A0507]/90 font-display text-sm font-extrabold text-white">
-                {profile.initials}
-              </div>
-            </div>
-            <div className="text-left">
-              <span className="block font-display text-sm font-extrabold tracking-tight text-white group-hover:text-violet transition-colors">
-                {profile.name.split(' ')[0]}
-              </span>
-              <span className="block text-[10px] text-azure font-semibold tracking-wide">Web Developer</span>
-            </div>
-          </a>
+        {/* Personal Editorial Monogram Logo */}
+        <a
+          href="#home"
+          className="group flex items-center gap-3 focus-ring"
+          aria-label={`${profile.name} — Home`}
+        >
+          <span className="flex h-9 w-9 items-center justify-center border border-accent/80 font-serif text-base font-bold text-cream transition-colors duration-200 group-hover:bg-accent group-hover:text-navy">
+            {profile.monogram}
+          </span>
+          <span className="hidden sm:block font-mono text-[11px] uppercase tracking-[0.2em] text-cream/90 group-hover:text-accent transition-colors">
+            Subrahmanyam
+          </span>
+        </a>
 
-          {/* Desktop Navigation */}
-          <ul className="glass-pill hidden items-center gap-1 rounded-full px-3 py-1.5 md:flex border-white/15">
+        {/* Desktop Links */}
+        <div className="hidden md:flex items-center gap-8 lg:gap-10">
+          <ul className="flex items-center gap-7 lg:gap-9">
             {nav.map((item) => {
-              const sectionId = item.href.substring(1)
-              const isActive = activeSection === sectionId
+              const id = item.href.slice(1)
+              const isActive = activeSection === id
               return (
                 <li key={item.href}>
                   <a
                     href={item.href}
-                    className={`relative rounded-full px-3.5 py-1.5 text-xs font-bold transition-all duration-200 ${
-                      isActive
-                        ? 'text-white font-extrabold'
-                        : 'text-slate-300 hover:text-white hover:bg-white/[0.08]'
+                    className={`editorial-link font-mono text-xs uppercase tracking-[0.18em] transition-colors focus-ring ${
+                      isActive ? 'text-accent' : 'text-cream/80 hover:text-cream'
                     }`}
                   >
-                    {isActive && (
-                      <motion.span
-                        layoutId="activeNavIndicator"
-                        className="absolute inset-0 rounded-full bg-gradient-to-r from-violet-dim/90 to-azure-dim/90 shadow-sm -z-10"
-                        transition={{ type: 'spring', stiffness: 400, damping: 32 }}
-                      />
-                    )}
                     {item.label}
                   </a>
                 </li>
@@ -103,76 +78,63 @@ export default function Navbar({ onOpenResume }) {
             })}
           </ul>
 
-          {/* Action Button */}
-          <div className="hidden md:flex items-center gap-2.5">
-            <button
-              onClick={onOpenResume}
-              className="glass-pill group inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold text-white border-white/20 transition-all hover:border-violet/60 hover:bg-violet-dim/25 hover:text-white focus-ring"
-            >
-              <FileText size={14} className="text-violet transition-transform group-hover:scale-110" />
-              <span>View Resume</span>
-            </button>
-          </div>
-
-          {/* Mobile menu trigger button */}
           <button
-            className="glass-pill flex h-10 w-10 items-center justify-center rounded-xl text-white md:hidden focus-ring border-white/20"
-            onClick={() => setOpen((v) => !v)}
-            aria-label={open ? 'Close menu' : 'Open menu'}
-            aria-expanded={open}
+            onClick={onOpenResume}
+            className="border border-cream/30 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.16em] text-cream transition-all duration-200 hover:border-accent hover:bg-accent hover:text-cream focus-ring"
           >
-            {open ? <X size={20} /> : <Menu size={20} />}
+            Resume
           </button>
-        </nav>
+        </div>
 
-        {/* Mobile drawer */}
-        <AnimatePresence>
-          {open && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.25, ease: 'easeInOut' }}
-              className="overflow-hidden border-b border-white/[0.12] bg-[#080506]/95 backdrop-blur-2xl md:hidden shadow-2xl"
-            >
-              <ul className="flex flex-col gap-1 px-5 py-5">
-                {nav.map((item) => {
-                  const sectionId = item.href.substring(1)
-                  const isActive = activeSection === sectionId
-                  return (
-                    <li key={item.href}>
-                      <a
-                        href={item.href}
-                        onClick={() => setOpen(false)}
-                        className={`flex items-center justify-between rounded-xl px-4 py-3 text-sm font-bold transition-colors ${
-                          isActive
-                            ? 'bg-violet-dim/30 text-white border border-violet/40'
-                            : 'text-slate-200 hover:bg-white/[0.08]'
-                        }`}
-                      >
-                        <span>{item.label}</span>
-                        <span className="text-sm text-slate-400 font-bold">&rarr;</span>
-                      </a>
-                    </li>
-                  )
-                })}
-                <li className="mt-3 pt-3 border-t border-white/10">
-                  <button
-                    onClick={() => {
-                      setOpen(false)
-                      onOpenResume()
-                    }}
-                    className="w-full flex items-center justify-center gap-2 rounded-full border border-white/25 bg-white/[0.08] px-4 py-3 text-sm font-bold text-white focus-ring hover:border-violet/60 hover:bg-violet-dim/20"
+        {/* Mobile Menu Trigger */}
+        <button
+          onClick={() => setOpen((v) => !v)}
+          className="flex h-10 w-10 items-center justify-center border border-cream/25 text-cream md:hidden focus-ring transition-colors hover:border-accent hover:text-accent"
+          aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={open}
+        >
+          {open ? <X size={18} /> : <Menu size={18} />}
+        </button>
+      </nav>
+
+      {/* Mobile Drawer */}
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            className="overflow-hidden border-t border-cream/10 bg-navy-deep md:hidden"
+          >
+            <ul className="flex flex-col divide-y divide-cream/10 px-6 py-4">
+              {nav.map((item) => (
+                <li key={item.href}>
+                  <a
+                    href={item.href}
+                    onClick={() => setOpen(false)}
+                    className="flex items-center justify-between py-4 font-serif text-2xl text-cream hover:text-accent transition-colors"
                   >
-                    <FileText size={15} className="text-violet" />
-                    View Resume
-                  </button>
+                    <span>{item.label}</span>
+                    <span className="font-mono text-xs text-accent">↗</span>
+                  </a>
                 </li>
-              </ul>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </header>
-    </>
+              ))}
+              <li className="pt-5 pb-2">
+                <button
+                  onClick={() => {
+                    setOpen(false)
+                    onOpenResume()
+                  }}
+                  className="w-full bg-accent py-3.5 font-mono text-xs uppercase tracking-[0.2em] text-cream hover:bg-accent-hover transition-colors"
+                >
+                  View / Download Resume
+                </button>
+              </li>
+            </ul>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
   )
 }
