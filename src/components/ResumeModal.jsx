@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Download, Printer, X, FileText, Phone, Mail, MapPin } from 'lucide-react'
+import { X, Download, Printer, ExternalLink, FileText, Phone, Mail, MapPin } from 'lucide-react'
 import { profile, education, certifications } from '../data/portfolioData'
 
 export default function ResumeModal({ isOpen, onClose }) {
@@ -21,159 +21,172 @@ export default function ResumeModal({ isOpen, onClose }) {
   }, [isOpen, onClose])
 
   const handlePrint = () => {
-    const printWindow = window.open(profile.resumeHtmlUrl, '_blank')
+    const printWindow = window.open('/resume.html', '_blank')
     if (printWindow) {
       printWindow.focus()
-      setTimeout(() => printWindow.print(), 500)
+      setTimeout(() => {
+        printWindow.print()
+      }, 500)
     }
   }
 
   return (
     <AnimatePresence>
       {isOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Resume Preview"
-        >
-          {/* Backdrop */}
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+          {/* Overlay Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-navy-deep/85 backdrop-blur-sm"
+            className="fixed inset-0 bg-[#050507]/85 backdrop-blur-xl transition-opacity"
           />
 
-          {/* Modal Frame */}
+          {/* Modal Container */}
           <motion.div
-            initial={{ opacity: 0, y: 18, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 12, scale: 0.98 }}
-            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 w-full max-w-4xl max-h-[92vh] flex flex-col border border-cream/20 bg-navy shadow-editorial-dark overflow-hidden"
+            initial={{ opacity: 0, scale: 0.94, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.94, y: 20 }}
+            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            className="relative z-10 w-full max-w-4xl max-h-[92vh] flex flex-col rounded-3xl border border-white/20 bg-[#0D0809] shadow-2xl overflow-hidden backdrop-blur-2xl"
           >
-            {/* Toolbar */}
-            <div className="flex items-center justify-between border-b border-cream/15 bg-navy-deep px-5 py-4 sm:px-6">
-              <div className="flex items-center gap-3">
-                <FileText size={18} className="text-accent" />
+            {/* Top Toolbar */}
+            <div className="flex items-center justify-between border-b border-white/[0.12] bg-white/[0.03] px-5 py-3.5 sm:px-6">
+              <div className="flex items-center gap-2.5">
+                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-violet-dim/25 text-violet border border-violet-dim/30">
+                  <FileText size={18} />
+                </div>
                 <div>
-                  <h3 className="font-serif text-base sm:text-lg font-semibold text-cream leading-none">
-                    Curriculum Vitae
-                  </h3>
-                  <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.16em] text-steel">
-                    {profile.fullName}
-                  </p>
+                  <h3 className="font-display text-sm sm:text-base font-bold text-white">Curriculum Vitae / Resume</h3>
+                  <p className="text-[11px] text-slate-300 font-mono">Updated 2025 • ATS Formatted</p>
                 </div>
               </div>
 
               <div className="flex items-center gap-2">
                 <button
                   onClick={handlePrint}
-                  className="hidden sm:inline-flex items-center gap-1.5 border border-cream/25 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-cream hover:border-accent hover:text-accent transition-colors focus-ring"
+                  title="Print Resume"
+                  className="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-white/20 bg-white/[0.08] px-3 py-1.5 text-xs font-bold text-white transition-all hover:bg-white/[0.15] focus-ring"
                 >
-                  <Printer size={13} />
+                  <Printer size={14} />
                   <span>Print</span>
                 </button>
+
                 <a
                   href={profile.resumeUrl}
-                  download="Subrahmanyam_Bhattaram_Resume.pdf"
-                  className="inline-flex items-center gap-1.5 bg-accent px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-cream font-bold hover:bg-accent-hover transition-colors focus-ring"
+                  download="Subrhamanyam_Bhattaram_Resume.pdf"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-violet-dim to-azure-dim hover:from-violet hover:to-azure px-3.5 py-1.5 text-xs font-bold text-white shadow-sm transition-all hover:scale-105 active:scale-95 focus-ring"
                 >
-                  <Download size={13} />
-                  <span>PDF</span>
+                  <Download size={14} />
+                  <span>Download PDF</span>
                 </a>
+
+                <a
+                  href="/resume.html"
+                  target="_blank"
+                  rel="noreferrer"
+                  title="Open in new tab"
+                  className="glass-pill hidden sm:inline-flex h-8 w-8 items-center justify-center rounded-xl text-white transition-all hover:bg-white/[0.15] focus-ring"
+                >
+                  <ExternalLink size={14} />
+                </a>
+
                 <button
                   onClick={onClose}
-                  aria-label="Close resume modal"
-                  className="ml-1 flex h-8 w-8 items-center justify-center border border-cream/20 text-cream hover:border-accent hover:text-accent transition-colors focus-ring"
+                  aria-label="Close modal"
+                  className="glass-pill flex h-8 w-8 items-center justify-center rounded-xl text-white transition-all hover:bg-rose-500/20 hover:text-rose-400 focus-ring"
                 >
-                  <X size={16} />
+                  <X size={18} />
                 </button>
               </div>
             </div>
 
-            {/* Printable Resume Body */}
-            <div className="flex-1 overflow-y-auto bg-white p-5 sm:p-10 text-slate-900">
+            {/* Resume Document Viewer */}
+            <div className="flex-1 overflow-y-auto p-4 sm:p-8 bg-white text-slate-900 selection:bg-red-600 selection:text-white">
               <div className="max-w-3xl mx-auto font-serif text-[13.5px] leading-relaxed">
-                <div className="text-center border-b border-slate-300 pb-4 mb-5">
-                  <h1 className="text-2xl sm:text-3xl font-bold text-navy font-serif">
+                {/* Resume Header */}
+                <div className="text-center border-b border-slate-300 pb-4 mb-4">
+                  <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 font-sans">
                     {profile.fullName}
                   </h1>
-                  <div className="mt-2 flex flex-wrap justify-center items-center gap-x-4 gap-y-1 text-xs text-slate-700 font-sans">
+                  <div className="mt-1.5 flex flex-wrap justify-center items-center gap-x-4 gap-y-1 text-xs sm:text-sm text-slate-700 font-sans">
                     <span className="flex items-center gap-1">
-                      <Phone size={12} /> {profile.phone}
+                      <Phone size={12} className="text-slate-600" />
+                      {profile.phone}
                     </span>
                     <span>•</span>
                     <span className="flex items-center gap-1">
-                      <Mail size={12} />
-                      <a href={`mailto:${profile.email}`} className="hover:underline">
+                      <Mail size={12} className="text-slate-600" />
+                      <a href={`mailto:${profile.email}`} className="text-slate-900 hover:underline">
                         {profile.email}
                       </a>
                     </span>
                     <span>•</span>
                     <span className="flex items-center gap-1">
-                      <MapPin size={12} /> {profile.location}
+                      <MapPin size={12} className="text-slate-600" />
+                      {profile.location}
                     </span>
                   </div>
-                  <div className="mt-2 flex flex-wrap justify-center items-center gap-3 text-xs font-sans font-semibold text-accent">
+
+                  <div className="mt-2 flex flex-wrap justify-center items-center gap-3 text-xs font-sans font-semibold text-red-700">
                     <a href={profile.linkedin} target="_blank" rel="noreferrer" className="hover:underline">
                       LinkedIn
                     </a>
-                    <span className="text-slate-400">|</span>
+                    <span>|</span>
                     <a href={profile.github} target="_blank" rel="noreferrer" className="hover:underline">
                       GitHub
                     </a>
-                    <span className="text-slate-400">|</span>
+                    <span>|</span>
                     <a href="https://b-tech-student-calculator.vercel.app" target="_blank" rel="noreferrer" className="hover:underline">
-                      SGPA Calculator Live Demo
+                      Live Portfolio
                     </a>
                   </div>
-                  <p className="mt-1.5 text-xs text-slate-600 font-sans italic">
+
+                  <div className="mt-1.5 text-xs text-slate-600 font-sans italic">
                     Open to: AI/ML Engineer Internships and Entry-Level Roles
-                  </p>
+                  </div>
                 </div>
 
                 {/* Summary */}
-                <section className="mb-4">
-                  <h2 className="text-xs font-bold uppercase tracking-wider text-navy border-b border-navy/60 pb-0.5 mb-1.5 font-sans">
+                <div className="mb-4">
+                  <h2 className="text-xs font-bold uppercase tracking-wider text-slate-900 border-b border-slate-800 pb-0.5 mb-1.5 font-sans">
                     Summary
                   </h2>
-                  <p className="text-xs sm:text-sm text-justify text-slate-800">
-                    B.Tech AI &amp; ML student (2023–2027) who builds models and ships working software. Worked on a multi-scale Vision Transformer with Neural Architecture Search for thyroid ultrasound classification, and has interned in Python development and machine learning. Works in Python, TensorFlow and Pandas, and deploys web front ends to Vercel.
+                  <p className="text-xs sm:text-sm text-justify text-slate-800 leading-normal">
+                    {profile.summary}
                   </p>
-                </section>
+                </div>
 
                 {/* Education */}
-                <section className="mb-4">
-                  <h2 className="text-xs font-bold uppercase tracking-wider text-navy border-b border-navy/60 pb-0.5 mb-1.5 font-sans">
+                <div className="mb-4">
+                  <h2 className="text-xs font-bold uppercase tracking-wider text-slate-900 border-b border-slate-800 pb-0.5 mb-1.5 font-sans">
                     Education
                   </h2>
                   <div className="space-y-2.5">
-                    {education.map((edu) => (
-                      <div key={edu.institution} className="text-xs sm:text-sm">
+                    {education.map((edu, idx) => (
+                      <div key={idx} className="text-xs sm:text-sm">
                         <div className="flex justify-between font-bold text-slate-900">
-                          <span>{edu.institution}</span>
+                          <span>{edu.school}</span>
                           <span className="font-normal text-slate-700 text-xs">{edu.location}</span>
                         </div>
                         <div className="flex justify-between italic text-slate-800 text-xs">
-                          <span>{edu.degree}</span>
+                          <span>{edu.credential}</span>
                           <span className="font-sans not-italic text-slate-700">{edu.period}</span>
                         </div>
-                        {edu.coursework && (
+                        {edu.detail && (
                           <p className="mt-1 text-xs text-slate-700">
-                            • Relevant coursework: {edu.coursework}
+                            • {edu.detail}
                           </p>
                         )}
                       </div>
                     ))}
                   </div>
-                </section>
+                </div>
 
                 {/* Technical Skills */}
-                <section className="mb-4">
-                  <h2 className="text-xs font-bold uppercase tracking-wider text-navy border-b border-navy/60 pb-0.5 mb-1.5 font-sans">
+                <div className="mb-4">
+                  <h2 className="text-xs font-bold uppercase tracking-wider text-slate-900 border-b border-slate-800 pb-0.5 mb-1.5 font-sans">
                     Technical Skills
                   </h2>
                   <div className="text-xs space-y-1">
@@ -198,87 +211,105 @@ export default function ResumeModal({ isOpen, onClose }) {
                       <span className="text-slate-800">VS Code, Jupyter Notebook, Chrome DevTools, Vercel</span>
                     </div>
                   </div>
-                </section>
+                </div>
 
                 {/* Experience */}
-                <section className="mb-4">
-                  <h2 className="text-xs font-bold uppercase tracking-wider text-navy border-b border-navy/60 pb-0.5 mb-1.5 font-sans">
+                <div className="mb-4">
+                  <h2 className="text-xs font-bold uppercase tracking-wider text-slate-900 border-b border-slate-800 pb-0.5 mb-1.5 font-sans">
                     Experience
                   </h2>
-                  <div className="space-y-1 text-xs sm:text-sm">
+                  <div className="space-y-1.5 text-xs sm:text-sm">
                     <div className="flex justify-between font-bold text-slate-900">
-                      <span>Machine Learning Intern — Codeveda Technologies</span>
-                      <span className="font-sans font-normal text-slate-700 text-xs"></span>
+                      <span>Machine Learning Intern – Codeveda Technologies</span>
+                      <span className="font-sans font-normal text-slate-700"></span>
                     </div>
                     <div className="flex justify-between font-bold text-slate-900">
-                      <span>Python Developer Intern — Codec Technologies</span>
-                      <span className="font-sans font-normal text-slate-700 text-xs">Summer 2025</span>
+                      <span>Python Developer Intern – Codec Technologies</span>
+                      <span className="font-sans font-normal text-slate-700">Summer 2025</span>
                     </div>
                   </div>
-                </section>
+                </div>
 
                 {/* Projects */}
-                <section className="mb-4">
-                  <h2 className="text-xs font-bold uppercase tracking-wider text-navy border-b border-navy/60 pb-0.5 mb-1.5 font-sans">
+                <div className="mb-4">
+                  <h2 className="text-xs font-bold uppercase tracking-wider text-slate-900 border-b border-slate-800 pb-0.5 mb-1.5 font-sans">
                     Projects
                   </h2>
-                  <div className="space-y-2.5 text-xs sm:text-sm">
-                    <div>
+                  <div className="space-y-3">
+                    <div className="text-xs sm:text-sm">
                       <div className="flex justify-between font-bold text-slate-900">
-                        <span>Multi-Scale ViT with NAS — Thyroid Cancer Diagnosis from Ultrasound</span>
-                        <span className="font-sans font-normal text-slate-700 text-xs">Team of 3</span>
+                        <span>Multi-Scale ViT with NAS – Thyroid Cancer Diagnosis from Ultrasound</span>
+                        <span className="font-sans font-normal text-slate-700">Team of 3</span>
                       </div>
-                      <ul className="mt-1 list-disc list-inside text-xs text-slate-800 text-justify">
-                        <li>Classified thyroid nodules as benign or malignant from ultrasound images with a multi-scale Vision Transformer, using Neural Architecture Search to select the architecture.</li>
+                      <ul className="mt-1 list-disc list-inside space-y-0.5 text-xs text-slate-800 text-justify">
+                        <li>Classified thyroid nodules as benign or malignant from ultrasound images with a multi-scale Vision Transformer, using Neural Architecture Search to select the architecture</li>
                       </ul>
                     </div>
-                    <div>
+
+                    <div className="text-xs sm:text-sm">
                       <div className="flex justify-between font-bold text-slate-900">
-                        <span>Student SGPA/CGPA Calculator — Web Application</span>
-                        <span className="font-sans font-normal text-slate-700 text-xs">2025</span>
+                        <span>Student SGPA/CGPA Calculator – Web Application (Live demo)</span>
+                        <span className="font-sans font-normal text-slate-700">2025</span>
                       </div>
-                      <ul className="mt-1 list-disc list-inside text-xs text-slate-800 text-justify">
-                        <li>Built and deployed on Vercel a responsive calculator in HTML5, CSS3 and JavaScript, with DOM event handling, flexbox layout and semantic HTML, tested in Chrome, Firefox and Edge.</li>
+                      <ul className="mt-1 list-disc list-inside space-y-0.5 text-xs text-slate-800 text-justify">
+                        <li>Built and deployed on Vercel a responsive calculator in HTML5, CSS3 and JavaScript, with DOM event handling, flexbox layout and semantic HTML, tested in Chrome, Firefox and Edge</li>
                       </ul>
                     </div>
                   </div>
-                </section>
+                </div>
 
                 {/* Certifications */}
-                <section className="mb-4">
-                  <h2 className="text-xs font-bold uppercase tracking-wider text-navy border-b border-navy/60 pb-0.5 mb-1.5 font-sans">
+                <div className="mb-4">
+                  <h2 className="text-xs font-bold uppercase tracking-wider text-slate-900 border-b border-slate-800 pb-0.5 mb-1.5 font-sans">
                     Certifications
                   </h2>
                   <div className="space-y-1 text-xs">
-                    {certifications.map((c) => (
-                      <div key={c.name} className="flex justify-between">
+                    {certifications.map((c, i) => (
+                      <div key={i} className="flex justify-between">
                         <span>
-                          <strong className="text-slate-900">{c.name}</strong> — {c.issuer}
+                          <strong className="text-slate-900">{c.name}</strong> – <span className="text-slate-700">{c.issuer}</span>
                         </span>
                         <span className="font-sans text-slate-700">{c.year}</span>
                       </div>
                     ))}
                   </div>
-                </section>
+                </div>
 
-                {/* Achievements */}
-                <section className="mb-4">
-                  <h2 className="text-xs font-bold uppercase tracking-wider text-navy border-b border-navy/60 pb-0.5 mb-1.5 font-sans">
+                {/* Achievements & Activities */}
+                <div className="mb-4">
+                  <h2 className="text-xs font-bold uppercase tracking-wider text-slate-900 border-b border-slate-800 pb-0.5 mb-1.5 font-sans">
                     Achievements &amp; Activities
                   </h2>
                   <ul className="list-disc list-inside space-y-0.5 text-xs text-slate-800">
                     <li>Participated in Agentathon 2025 (GDG Hyderabad), a large agentic-AI hackathon</li>
                     <li>Published technical posts on LinkedIn about web and AI technologies</li>
                   </ul>
-                </section>
+                </div>
 
                 {/* Known Languages */}
-                <section>
-                  <h2 className="text-xs font-bold uppercase tracking-wider text-navy border-b border-navy/60 pb-0.5 mb-1.5 font-sans">
+                <div>
+                  <h2 className="text-xs font-bold uppercase tracking-wider text-slate-900 border-b border-slate-800 pb-0.5 mb-1.5 font-sans">
                     Known Languages
                   </h2>
                   <p className="text-xs text-slate-800">Telugu, English (Fluent), Hindi</p>
-                </section>
+                </div>
+              </div>
+            </div>
+
+            {/* Bottom Footer Actions */}
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.12] bg-white/[0.03] px-5 py-3 sm:px-6">
+              <span className="text-xs text-slate-300 font-medium">
+                Ready for recruiter review • Printable ATS format
+              </span>
+              <div className="flex items-center gap-2">
+                <a
+                  href={profile.resumeUrl}
+                  download="Subrhamanyam_Bhattaram_Resume.pdf"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-violet-dim to-azure-dim hover:from-violet hover:to-azure px-4 py-2 text-xs font-bold text-white shadow-glow transition-all hover:scale-105 active:scale-95"
+                >
+                  <Download size={14} />
+                  <span>Download PDF Document</span>
+                </a>
               </div>
             </div>
           </motion.div>
